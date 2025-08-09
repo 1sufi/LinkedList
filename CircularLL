@@ -1,0 +1,32 @@
+public class CircularLL {
+    private Node head;
+    private Node tail;
+
+    public CircularLL() {
+        this.head = null;
+        this.tail = null;
+    }
+    public void insert(int data) {
+        Node newNode = new Node(data);
+        if(head==null) {
+            head =newNode;
+            tail = newNode;
+            return;
+        }
+        tail.next = newNode;    
+        newNode= head; // Point newNode's next to head to make it circular
+        tail = newNode; // Update tail to the new node   
+    }
+    
+    private class Node {
+        int data;
+        Node next;
+        public Node(int data) {
+            this.data = data;
+        }
+        public Node(int data, Node next) {
+            this.data = data;
+            this.next = next;
+        }
+    }
+}
